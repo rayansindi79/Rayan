@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ku">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MR_Rayan | Personal Links</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-image: url('https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1920&q=80');
+            --overlay: rgba(0, 20, 40, 0.8);
+            --text-color: #00f2ff;
+            --brand-glow: rgba(0, 242, 255, 0.6);
+        }
+
+        [data-theme="light"] {
+            --overlay: rgba(255, 255, 255, 0.1);
+            --text-color: #ffffff;
+            --brand-glow: rgba(255, 255, 255, 0.4);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(var(--overlay), var(--overlay)), var(--bg-image);
+            background-size: cover;
+            background-position: center;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            transition: background 1s ease-in-out;
+        }
+
+        .theme-switch {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            z-index: 100;
+            cursor: pointer;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+            font-size: 1.5rem;
+            transition: 0.5s;
+        }
+
+        .welcome-msg {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 50px;
+            color: var(--text-color);
+            text-shadow: 0 0 20px var(--brand-glow);
+            z-index: 10;
+        }
+
+        .spinner-wrapper {
+            position: relative;
+            width: 350px;
+            height: 350px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .brand-center {
+            color: #ffffff;
+            font-size: 1.4rem;
+            font-weight: 900;
+            z-index: 30;
+            width: 130px;
+            height: 130px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(25px);
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 0 30px var(--brand-glow);
+            position: absolute;
+        }
+
+        .fidget-blades {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            animation: fastSpin 12s linear infinite; 
+        }
+
+        @keyframes fastSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .blade-arm {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 2px;
+            height: 150px; 
+            background: rgba(255, 255, 255, 0.1);
+            transform-origin: top center;
+        }
+
+        .icon-link {
+            position: absolute;
+            bottom: -30px;
+            left: -32px;
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            font-size: 1.6rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            transition: 0.3s;
+            animation: counterRotate 12s linear infinite;
+        }
+
+        @keyframes counterRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(-360deg); }
+        }
+
+        /* دابەشکرنا ٤ ئایکۆنان ل سەر ٤ لایان (90 پلە) */
+        .arm-1 { transform: rotate(0deg); }
+        .arm-2 { transform: rotate(90deg); }
+        .arm-3 { transform: rotate(180deg); }
+        .arm-4 { transform: rotate(270deg); }
+
+        .tiktok { color: #000; }
+        .instagram { color: #E1306C; }
+        .youtube { color: #FF0000; }
+        .snapchat { color: #FFFC00; text-shadow: 1px 1px 2px black; }
+
+        .wave-bottom {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100px;
+            background: url('https://raw.githubusercontent.com/yusif-adeel/waves/main/wave.png');
+            background-size: 1000px 100px;
+            opacity: 0.3;
+            animation: waveAnim 12s linear infinite;
+        }
+
+        @keyframes waveAnim { from { background-position-x: 0; } to { background-position-x: 1000px; } }
+
+        .bottom-msg {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background: rgba(0, 136, 204, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 12px 28px;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid rgba(255,255,255,0.3);
+            z-index: 100;
+            transition: 0.3s;
+        }
+        .bottom-msg:hover { background: #0088cc; transform: scale(1.05); }
+    </style>
+</head>
+<body data-theme="dark">
+
+    <div class="wave-bottom"></div>
+
+    <div class="theme-switch" onclick="toggleTheme()">
+        <i id="theme-icon" class="fas fa-moon"></i>
+    </div>
+
+    <div class="welcome-msg" id="welcome-text">welcome</div>
+
+    <div class="spinner-wrapper">
+        <div class="brand-center">MR_Rayan</div>
+
+        <div class="fidget-blades">
+            <!-- TikTok -->
+            <div class="blade-arm arm-1">
+                <a href="https://www.tiktok.com/@rbrayan5?_r=1&_t=ZS-96AHJBI9PGP" target="_blank" class="icon-link tiktok"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <!-- Instagram -->
+            <div class="blade-arm arm-2">
+                <a href="https://www.instagram.com/r._.b.rayan?igsh=NG5uejZqdXRvdXU3&utm_source=qr" target="_blank" class="icon-link instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            <!-- YouTube -->
+            <div class="blade-arm arm-3">
+                <a href="https://www.youtube.com/@r._.brayan9563" target="_blank" class="icon-link youtube"><i class="fab fa-youtube"></i></a>
+            </div>
+            <!-- Snapchat -->
+            <div class="blade-arm arm-4">
+                <a href="https://www.snapchat.com/add/rayanhmuhamed20?share_id=N5g6QlwdTxCeUCIH1yxrfA&locale=ar_IQ" target="_blank" class="icon-link snapchat"><i class="fab fa-snapchat-ghost"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Telegram Message Button -->
+    <a href="https://t.me/M_R_Rayan" target="_blank" class="bottom-msg">
+        <i class="fas fa-paper-plane"></i>
+        <span>Message</span>
+    </a>
+
+    <audio id="seaSound" loop>
+        <source src="https://www.soundjay.com/nature/ocean-wave-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const welcomeText = document.getElementById('welcome-text');
+        const messages = ["welcome", "بخێر بێی", "MR_Rayan"];
+        let msgIndex = 0;
+        setInterval(() => {
+            msgIndex = (msgIndex + 1) % messages.length;
+            welcomeText.innerText = messages[msgIndex];
+        }, 2000);
+
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.getElementById('theme-icon');
+            const sound = document.getElementById('seaSound');
+            
+            sound.play().catch(() => {});
+
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.setAttribute('data-theme', 'light');
+                icon.className = 'fas fa-sun';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                icon.className = 'fas fa-moon';
+            }
+        }
+
+        document.addEventListener('click', () => {
+            document.getElementById('seaSound').play();
+        }, { once: true });
+    </script>
+</body>
+</html>
